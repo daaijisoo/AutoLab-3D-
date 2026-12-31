@@ -20,6 +20,22 @@ AutoLab — 3D 车载测试虚拟实训平台
 
 尺寸、设备安装位置和线束细节在 1.8「台架结构及设备布局」中确定。
 
+### 基础项目框架
+
+当前已建立 Unity Windows 桌面应用的最小可运行骨架。
+
+- Unity 项目版本基线为 `2022.3.39f1`。
+- 当前骨架使用 Built-in Render Pipeline，避免在没有 Unity 编辑器的环境中引入额外 URP 依赖。
+- `Assets/Scenes/Lab.unity` 是首个实验室场景入口。
+- `LabBootstrap` 在运行时生成房间、主台架、电脑桌、设备架和背面查线通道。
+- `FirstPersonController` 提供 WASD 移动、鼠标视角和碰撞。
+- `InteractionRaycaster` 与 `InteractableTarget` 提供准星中心设备高亮。
+- 当前设备是占位模型，用于先验证空间关系和操作动线。
+
+打开项目后运行 `Assets/Scenes/Lab.unity`，使用 `WASD` 移动、鼠标观察，`Esc` 释放鼠标。将准星对准仪表、中控屏、CDC 或其他蓝色设备时会触发高亮。
+
+由于当前开发环境没有 Unity 编辑器，本次完成了项目文件和脚本骨架，尚未在本机执行 Unity Editor 编译和运行验证。首次打开项目时请使用 Unity Hub 导入并让编辑器完成资源导入。
+
 ## 版本管理约定
 
 每完成一个已确认的项目阶段，就将相关变更同步到 Git，并保存到关联的 GitHub 仓库。推送到远程仓库前先确认本次提交内容和目标分支。
